@@ -1,13 +1,12 @@
 import { useState, useMemo } from "react";
 import { Plus } from "lucide-react";
 import { useFinance } from "../hooks/useFinance";
-import PageWrapper from "../components/layout/PageWrapper";
-import GlassCard from "../components/shared/GlassCard";
-import Modal from "../components/shared/Modal";
-import ConfirmDialog from "../components/shared/ConfirmDialog";
-import TransactionForm from "../components/transactions/TransactionForm";
-import TransactionFilters from "../components/transactions/TransactionFilters";
-import TransactionList from "../components/transactions/TransactionList";
+import PageWrapper from "../components/PageWrapper";
+import Modal from "../components/Modal";
+import ConfirmDialog from "../components/ConfirmDialog";
+import TransactionForm from "../components/TransactionForm";
+import TransactionFilters from "../components/TransactionFilters";
+import TransactionList from "../components/TransactionList";
 
 export default function Transactions() {
   const {
@@ -95,14 +94,14 @@ export default function Transactions() {
           </button>
         </div>
 
-        <GlassCard className="p-2">
+        <div className="bg-gray-800 rounded-xl p-5 shadow border border-gray-700/50 p-2">
           <TransactionList
             transactions={filtered}
             onEdit={openEdit}
             onDelete={(id) => setDeleteId(id)}
             onAdd={openAdd}
           />
-        </GlassCard>
+        </div>
       </div>
 
       <Modal

@@ -1,10 +1,9 @@
 import { useState, useMemo } from "react";
 import { Copy, Check } from "lucide-react";
 import { useFinance } from "../hooks/useFinance";
-import PageWrapper from "../components/layout/PageWrapper";
-import GlassCard from "../components/shared/GlassCard";
-import TrendLineChart from "../components/charts/TrendLineChart";
-import CategoryBreakdown from "../components/charts/CategoryBreakdown";
+import PageWrapper from "../components/PageWrapper";
+import TrendLineChart from "../components/TrendLineChart";
+import CategoryBreakdown from "../components/CategoryBreakdown";
 import { formatCurrency } from "../utils/formatCurrency";
 import { getLastNMonths, getShortMonthLabel, getMonthLabel } from "../utils/dateHelpers";
 
@@ -91,36 +90,36 @@ export default function Reports() {
 
         {/* Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <GlassCard>
+          <div className="bg-gray-800 rounded-xl p-5 shadow border border-gray-700/50">
             <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Total Income</p>
             <p className="text-xl font-bold text-income">{formatCurrency(aggregateTotals.income)}</p>
-          </GlassCard>
-          <GlassCard>
+          </div>
+          <div className="bg-gray-800 rounded-xl p-5 shadow border border-gray-700/50">
             <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Total Expenses</p>
             <p className="text-xl font-bold text-expense">{formatCurrency(aggregateTotals.expense)}</p>
-          </GlassCard>
-          <GlassCard>
+          </div>
+          <div className="bg-gray-800 rounded-xl p-5 shadow border border-gray-700/50">
             <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Net Savings</p>
             <p className={`text-xl font-bold ${aggregateTotals.savings >= 0 ? "text-income" : "text-expense"}`}>
               {formatCurrency(aggregateTotals.savings)}
             </p>
-          </GlassCard>
+          </div>
         </div>
 
         {/* Charts */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <GlassCard>
+          <div className="bg-gray-800 rounded-xl p-5 shadow border border-gray-700/50">
             <h3 className="text-sm font-semibold text-white mb-4">Income & Expense Trend</h3>
             <TrendLineChart data={trendData} />
-          </GlassCard>
-          <GlassCard>
+          </div>
+          <div className="bg-gray-800 rounded-xl p-5 shadow border border-gray-700/50">
             <h3 className="text-sm font-semibold text-white mb-4">Category Breakdown</h3>
             <CategoryBreakdown data={categoryData} />
-          </GlassCard>
+          </div>
         </div>
 
         {/* Summary Table */}
-        <GlassCard>
+        <div className="bg-gray-800 rounded-xl p-5 shadow border border-gray-700/50">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-semibold text-white">Monthly Summary</h3>
             <button
@@ -155,7 +154,7 @@ export default function Reports() {
               </tbody>
             </table>
           </div>
-        </GlassCard>
+        </div>
       </div>
     </PageWrapper>
   );

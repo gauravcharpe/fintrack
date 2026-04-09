@@ -5,9 +5,35 @@ import { calcSpentPerCategory, getBudgetStatus } from "../utils/budgetHelpers";
 
 export const FinanceContext = createContext(null);
 
+function getInitialTransactions() {
+  const currentMonth = getCurrentMonthKey();
+  const d = new Date();
+  const yearStr = d.getFullYear();
+  const monthStr = String(d.getMonth() + 1).padStart(2, '0');
+  const baseDate = `${yearStr}-${monthStr}-`;
+
+  return [
+    { id: crypto.randomUUID(), type: "income", category: "Salary", amount: 45000, date: `${baseDate}01`, description: "Monthly Salary", createdAt: d.getTime() - 10000000 },
+    { id: crypto.randomUUID(), type: "expense", category: "Food", amount: 1200, date: `${baseDate}03`, description: "Groceries", createdAt: d.getTime() - 8000000 },
+    { id: crypto.randomUUID(), type: "expense", category: "Travel", amount: 450, date: `${baseDate}05`, description: "Uber to work", createdAt: d.getTime() - 6000000 },
+    { id: crypto.randomUUID(), type: "expense", category: "Entertainment", amount: 2000, date: `${baseDate}08`, description: "Movie Night", createdAt: d.getTime() - 4000000 },
+    { id: crypto.randomUUID(), type: "expense", category: "Food", amount: 800, date: `${baseDate}10`, description: "Cafe", createdAt: d.getTime() - 2000000 },
+    { id: crypto.randomUUID(), type: "expense", category: "Travel", amount: 5000, date: `${baseDate}12`, description: "Weekend Trip", createdAt: d.getTime() - 1000000 },
+  ];
+}
+
+function getInitialBudgets() {
+  const currentMonth = getCurrentMonthKey();
+  return [
+    { category: "Food", month: currentMonth, limit: 10000 },
+    { category: "Travel", month: currentMonth, limit: 8000 },
+    { category: "Entertainment", month: currentMonth, limit: 5000 }
+  ];
+}
+
 export function FinanceProvider({ children }) {
-  const [transactions, setTransactions] = useLocalStorage("finance_transactions", []);
-  const [budgets, setBudgets] = useLocalStorage("finance_budgets", []);
+  const [transactions, setTransactions] = useLocalStorage("finance_transactions", getInitialTransactions());
+  const [budgets, setBudgets] = useLocalStorage("finance_budgets", getInitialBudgets());
   const [activeMonth, setActiveMonth] = useState(getCurrentMonthKey());
 
   const addTransaction = useCallback(

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { INCOME_CATEGORIES, EXPENSE_CATEGORIES } from "../../constants/categories";
+import { INCOME_CATEGORIES, EXPENSE_CATEGORIES } from "../constants/categories";
 
 export default function TransactionForm({ initial, onSubmit, onCancel }) {
   const [form, setForm] = useState({

@@ -1,8 +1,8 @@
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
 } from "recharts";
-import { CATEGORY_COLORS } from "../../constants/categories";
-import { formatCurrency } from "../../utils/formatCurrency";
+import { CATEGORY_COLORS } from "../constants/categories";
+import { formatCurrency } from "../utils/formatCurrency";
 
 const CustomTooltip = ({ active, payload }) => {
   if (!active || !payload?.length) return null;

@@ -1,11 +1,10 @@
 import { AlertTriangle, CheckCircle } from "lucide-react";
-import { useFinance } from "../../hooks/useFinance";
-import GlassCard from "../shared/GlassCard";
-import ProgressBar from "../shared/ProgressBar";
-import { CATEGORY_COLORS } from "../../constants/categories";
-import { calcSpentPerCategory, getBudgetStatus } from "../../utils/budgetHelpers";
+import { useFinance } from "../hooks/useFinance";
+import ProgressBar from "./ProgressBar";
+import { CATEGORY_COLORS } from "../constants/categories";
+import { calcSpentPerCategory, getBudgetStatus } from "../utils/budgetHelpers";
 
-export default function BudgetWarnings() {
+export default function SpendingAlerts() {
   const { activeMonth, transactions, getMonthBudgets } = useFinance();
   const monthBudgets = getMonthBudgets(activeMonth);
   const spent = calcSpentPerCategory(transactions, activeMonth);
@@ -19,8 +18,8 @@ export default function BudgetWarnings() {
     .filter((b) => b.status === "warning" || b.status === "exceeded");
 
   return (
-    <GlassCard>
-      <h3 className="text-sm font-semibold text-white mb-4">Budget Alerts</h3>
+    <div className="bg-gray-800 rounded-xl p-5 shadow border border-gray-700/50">
+      <h3 className="text-sm font-semibold text-white mb-4">Spending Alerts</h3>
       {warnings.length === 0 ? (
         <div className="flex items-center gap-2 py-4 text-income">
           <CheckCircle size={18} />
@@ -47,6 +46,6 @@ export default function BudgetWarnings() {
           ))}
         </div>
       )}
-    </GlassCard>
+    </div>
   );
 }

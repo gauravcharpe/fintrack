@@ -1,5 +1,5 @@
 import BudgetCard from "./BudgetCard";
-import EmptyState from "../shared/EmptyState";
+import EmptyState from "./EmptyState";
 
 export default function BudgetOverview({ budgets, spentByCategory, onDelete }) {
   if (budgets.length === 0) {

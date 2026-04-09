@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { EXPENSE_CATEGORIES } from "../../constants/categories";
+import { EXPENSE_CATEGORIES } from "../constants/categories";
 
 export default function BudgetForm({ existingBudgets, onSave }) {
   const [category, setCategory] = useState("");

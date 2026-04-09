@@ -1,6 +1,6 @@
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from "recharts";
-import { CATEGORY_COLORS } from "../../constants/categories";
-import { formatCurrency } from "../../utils/formatCurrency";
+import { CATEGORY_COLORS } from "../constants/categories";
+import { formatCurrency } from "../utils/formatCurrency";
 
 const CustomTooltip = ({ active, payload }) => {
   if (!active || !payload?.length) return null;
@@ -29,8 +29,8 @@ const renderLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent }) =>
 export default function SpendingPieChart({ data }) {
   if (!data || data.length === 0) {
     return (
-      <div className="flex items-center justify-center h-[300px] text-gray-500 text-sm">
-        No spending data
+      <div className="h-full flex items-center justify-center text-gray-500 text-sm">
+        No data available
       </div>
     );
   }

@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useFinance } from "../../hooks/useFinance";
-import { getMonthLabel, navigateMonth } from "../../utils/dateHelpers";
+import { useFinance } from "../hooks/useFinance";
+import { getMonthLabel, navigateMonth } from "../utils/dateHelpers";
 
 export default function Navbar() {
   const { activeMonth, setActiveMonth } = useFinance();

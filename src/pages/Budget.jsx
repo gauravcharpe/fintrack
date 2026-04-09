@@ -1,8 +1,7 @@
 import { useFinance } from "../hooks/useFinance";
-import PageWrapper from "../components/layout/PageWrapper";
-import GlassCard from "../components/shared/GlassCard";
-import BudgetForm from "../components/budget/BudgetForm";
-import BudgetOverview from "../components/budget/BudgetOverview";
+import PageWrapper from "../components/PageWrapper";
+import BudgetForm from "../components/BudgetForm";
+import BudgetOverview from "../components/BudgetOverview";
 import { getMonthLabel } from "../utils/dateHelpers";
 
 export default function Budget() {
@@ -22,13 +21,14 @@ export default function Budget() {
   };
 
   const handleDelete = (category) => {
+    // console.log("Deleting budget:", category)
     deleteBudget(category, activeMonth);
   };
 
   return (
     <PageWrapper title="Budget">
       <div className="space-y-6">
-        <GlassCard>
+        <div className="bg-gray-800 rounded-xl p-5 shadow border border-gray-700/50">
           <h3 className="text-sm font-semibold text-white mb-1">
             Set Budget for {getMonthLabel(activeMonth)}
           </h3>
@@ -36,11 +36,11 @@ export default function Budget() {
             Define spending limits per category. Warnings appear at 80%, alerts at 100%.
           </p>
           <BudgetForm existingBudgets={monthBudgets} onSave={handleSave} />
-        </GlassCard>
+        </div>
 
-        <div>
-          <h3 className="text-sm font-semibold text-white mb-4">
-            Budget Overview ({monthBudgets.length} categories)
+        <div className="mt-8 ml-1">
+          <h3 className="text-sm font-semibold text-gray-200 mb-3">
+            Your Budget Tracker ({monthBudgets.length} sets config'd)
           </h3>
           <BudgetOverview
             budgets={monthBudgets}

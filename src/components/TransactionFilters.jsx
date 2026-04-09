@@ -1,5 +1,5 @@
 import { Search } from "lucide-react";
-import { INCOME_CATEGORIES, EXPENSE_CATEGORIES, ALL_CATEGORIES } from "../../constants/categories";
+import { INCOME_CATEGORIES, EXPENSE_CATEGORIES, ALL_CATEGORIES } from "../constants/categories";
 
 export default function TransactionFilters({
   search,
